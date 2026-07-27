@@ -10,7 +10,7 @@ Welcome to the ArchTitan OS documentation. This wiki covers everything from buil
 
 ArchTitan is a custom, developer-focused Linux distribution built on [Arch Linux](https://archlinux.org) using [archiso](https://wiki.archlinux.org/title/Archiso). It ships a Wayland-native Hyprland desktop, first-party system services written in C++17, and a curated toolchain for software development — without the idle overhead of a full GNOME or KDE stack.
 
-The project was originally developed as **TitanArch**, a Final Year Project focused on context-aware resource management for developer workflows.
+The project was originally developed as **ArchTitan**, a Final Year Project focused on context-aware resource management for developer workflows.
 
 ---
 
@@ -106,4 +106,4 @@ See [Installation Guide → Virtual Machines](Installation-Guide#virtual-machine
 
 ## License
 
-ArchTitan project files are MIT-licensed. Arch Linux and bundled third-party software retain their respective licenses.
+ArchTitan project files are Apache License 2.0 licensed. Arch Linux and bundled third-party software retain their respective licenses.
