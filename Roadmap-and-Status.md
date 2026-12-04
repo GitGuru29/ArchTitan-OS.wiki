@@ -10,7 +10,7 @@ This page tracks the current implementation state of **ArchTitan OS** components
 | :--- | :--- | :--- | :--- | :--- |
 | **archiso ISO Builder** | @GitGuru29 (Lead) | Build Pipeline | 🟢 **Shipped** | Full UEFI bootable ISO profile with zstd compression (2 CPU limit) and custom overlay |
 | **Hyprland Compositor** | @GitGuru29 (Lead) | Desktop Environment | 🟢 **Shipped** | v0.53+/v0.56+ window rules, Aquamarine VM backend, Catppuccin Mocha styling |
-| **Titan Hardware Manager (`titan-hwm`)** | @GitGuru29 (Lead) | System Daemon | 🟢 **Shipped (v3.11)** | C++17 autonomous resource orchestrator managing cgroup v2 slices, multi-signal fusion, workload dependency graph, I/O pressure plane, 57-scenario failure test matrix (`titan-hwm-v3/`) |
+| **Titan Hardware Manager (`titan-hwm`)** | @GitGuru29 (Lead) | System Daemon | 🟢 **Shipped** | Autonomous C++ background resource management daemon (`titan-hwm-v3/` private submodule) |
 | **Titan System Monitor (`titan-sysmon`)** | @GitGuru29 (Lead) | Desktop Sidebar | 🟢 **Shipped** | Left-anchored 450px LayerShell sidebar, Hero Gauges, QML THM properties (`subsystems/titan-sysmon/`) |
 | **Titan Quick Settings (`titan-quicksettings`)**| @GitGuru29 (Lead) | Control Drawer | 🟢 **Shipped** | Obsidian glassmorphic control drawer & notification center (`subsystems/titan-quicksettings/`) |
 | **Titan Menu (`titan-menu`)** | @GitGuru29 (Lead) | Command Palette | 🟢 **Shipped** | Native Wayland layer-shell command palette & shortcuts cheat sheet (`subsystems/titan-menu/`) |
@@ -37,6 +37,36 @@ This page tracks the current implementation state of **ArchTitan OS** components
 
 ## Release Roadmap
 
+```mermaid
+timeline
+    title ArchTitan OS Release Roadmap
+    section Milestone 1.0 (Shipped)
+        Base ISO Build Pipeline : archiso, zstd 2-CPU limit
+        Hyprland & Redesigned Waybar : Catppuccin Mocha theme, dark pill bar & media capsule
+        Titan Hardware Manager : cgroup v2, PSI escalation, CLI
+        TitanFetch CLI & GUI : Qt6 sysfs telemetry app
+        TitanBrowser : Native Qt6 WebEngine browser
+        ArchTitan Settings : First-party system control center
+        Titan Media HUD : Dynamic Island overlay & power menu
+        Calamares Installer : launch-installer Wayland socket integration
+    section Milestone 1.1 (Shipped)
+        Titan System Monitor : Left-docked 450px telemetry sidebar with Hero Gauges
+        Titan Quick Settings : Obsidian glass drawer & notification center
+        Titan Menu : Native LayerShell command palette & shortcut cheat sheet
+        Titan Tour v2 : 3-island Liquid Glass Bento welcome walkthrough
+        Titan Hotzones : 7 pointer dwell zones with LayerShell OSD
+        Titan Wallpaper Picker : Fluid thumbnail gallery with boot persistence
+        Boot Ceremony & Splash : "Rise, Titan." 10 chromatic orbs first-boot ceremony
+        BTRFS Snapshot Hook : Automated pre/post pacman snapshots & rollback
+    section Milestone 1.2 (Active)
+        TitanShare P2P Daemon : C++ mDNS daemon + Android Compose App
+        Auto GPU Switcher : GUI iGPU/dGPU profile switching with THM thermals
+    section Milestone 2.0 (Future)
+        TitanMirror Engine : Low-latency Wayland screen mirroring
+        AI Project Analyzer : Repository introspection engine
+        Custom TUI Installer : Standalone lightweight installer
+```
+
 ---
 
 ## Detailed Milestone Descriptions
@@ -44,9 +74,7 @@ This page tracks the current implementation state of **ArchTitan OS** components
 ### Milestone 1.0 — Core Foundation (Shipped)
 - **Goal**: Deliver a stable, bootable developer-focused Arch distribution with first-party cgroup resource management and custom Qt6 desktop applications.
 - **Key Deliverables**:
-  - `titan-hwm-daemon` (THM v3.11) C++17 autonomous resource daemon (C++20 bench harness only) running as `titan-hwm.service` with `archtitan.slice` cgroup delegation.
-  - Cross-root dependency graph (IDE ↔ LSP ↔ build ↔ shared project) guarding reclaim decisions.
-  - I/O pressure plane: bulk-only `io.weight`, opt-in device-scoped `io.max`, and HC-IO-1 protection against lifetime signals.
+  - `titan-hwm-daemon` autonomous C++ background resource management service running as `titan-hwm.service` under `archtitan.slice` (maintained in private submodule `titan-hwm-v3/`).
   - Hyprland Wayland environment preconfigured with Catppuccin Mocha styling, updated v0.53+/v0.56+ window rules, and VM GPU rendering support (`AQ_NO_MODIFIERS=1`).
   - Compiled C++/Qt6 `titanfetch` system information tool.
   - Native `titanbrowser` Qt6 WebEngine browser with low-memory tuning as default browser (`Super + W`).
